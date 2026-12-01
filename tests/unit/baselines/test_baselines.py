@@ -143,3 +143,14 @@ def test_run_baseline_convenience_function():
     sim = rng.normal(size=(10, 3))
     labels = run_baseline("es_mean", sim, num_bins=3)
     assert labels.shape == (10,)
+
+
+@pytest.mark.unit
+def test_alternating_prior_ignores_scores():
+    from ovtas.baselines import BASELINES
+
+    base = BASELINES.build("alternating_prior", background=0, action=3, segment_length=2)
+    a = base.predict(np.zeros((7, 5)))
+    b = base.predict(np.random.default_rng(0).normal(size=(7, 5)))
+    assert a.tolist() == [0, 0, 3, 3, 0, 0, 3]
+    assert (a == b).all()

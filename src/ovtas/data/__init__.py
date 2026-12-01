@@ -12,15 +12,19 @@ Add a new dataset by subclassing BaseTASDataset and decorating it with
 
 from ovtas.data.datasets import (
     BaseTASDataset,
+    COMPOUND_MAPPINGS,
     DATASETS,
     GTEADataset,
     GTEAVerbDataset,
     VideoAnnotation,
+    compound_mapping,
 )
 from ovtas.data.synthetic import SyntheticTASDataset
 from ovtas.data.video_utils import load_frames
 
 __all__ = [
+    "COMPOUND_MAPPINGS",
+    "compound_mapping",
     "BaseTASDataset",
     "DATASETS",
     "GTEADataset",

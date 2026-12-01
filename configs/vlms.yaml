@@ -1,0 +1,18 @@
+# The 14 VLMs of the OVTAS authors' feature release: release folder -> text
+# encoder that matches those frame features. Paper abbreviations (Table V).
+# Model identities only: no model setting depends on these entries.
+
+SigLIP-M1:   {folder: 10_google_siglip-so400m-patch16-256-i18n, name: siglip, model_name: google/siglip-so400m-patch16-256-i18n}
+SigLIP-M2:   {folder: 11_google_siglip-large-patch16-384, name: siglip, model_name: google/siglip-large-patch16-384}
+SigLIP-M3:   {folder: 9_google_siglip-so400m-patch14-384, name: siglip, model_name: google/siglip-so400m-patch14-384}
+OpenCLIP-M1: {folder: 1_laion_CLIP-ViT-B-32-laion2B-s34B-b79K, name: openclip, model_name: ViT-B-32, pretrained: laion2b_s34b_b79k}
+OpenCLIP-M2: {folder: 2_laion_CLIP-ViT-B-16-laion2B-s34B-b88K, name: openclip, model_name: ViT-B-16, pretrained: laion2b_s34b_b88k}
+OpenCLIP-M3: {folder: 3_laion_CLIP-ViT-L-14-laion2B-s32B-b82K, name: openclip, model_name: ViT-L-14, pretrained: laion2b_s32b_b82k}
+OpenCLIP-M4: {folder: 4_laion_CLIP-ViT-H-14-laion2B-s32B-b79K, name: openclip, model_name: ViT-H-14, pretrained: laion2b_s32b_b79k}
+OpenCLIP-M5: {folder: 5_laion_CLIP-ViT-g-14-laion2B-s34B-b88K, name: openclip, model_name: ViT-g-14, pretrained: laion2b_s34b_b88k}
+CLIP-M1:     {folder: 6_openai_clip-vit-base-patch32, name: clip, model_name: ViT-B-32, pretrained: openai}
+CLIP-M2:     {folder: 7_openai_clip-vit-base-patch16, name: clip, model_name: ViT-B-16, pretrained: openai}
+CLIP-M3:     {folder: 8_openai_clip-vit-large-patch14, name: clip, model_name: ViT-L-14, pretrained: openai}
+PECore-M1:   {folder: 12_PE-Core-B16-224, name: openclip, model_name: PE-Core-B-16, pretrained: meta}
+PECore-M2:   {folder: 13_PE-Core-L14-336, name: openclip, model_name: PE-Core-L-14-336, pretrained: meta}
+PECore-M3:   {folder: 14_PE-Core-G14-448, name: openclip, model_name: PE-Core-bigG-14-448, pretrained: meta}

@@ -1,0 +1,270 @@
+{
+  "protocol": "standard (background excluded from Edit/F1)",
+  "fps": 15.0,
+  "variants": {
+    "ovtas_v4_2": {
+      "held_out": {
+        "Acc": 25.55004003202562,
+        "Edit": 40.73757967549336,
+        "F1@10": 35.90285110876452,
+        "F1@25": 26.187961985216475,
+        "F1@50": 14.57233368532207,
+        "Avg": 28.590153297364406,
+        "Segments": 27.25
+      },
+      "chosen_per_fold": {
+        "S1": {
+          "weight": 0.15,
+          "window_seconds": 5.0,
+          "switch_background": 0.0,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S2": {
+          "weight": 0.35,
+          "window_seconds": 2.0,
+          "switch_background": 0.25,
+          "switch_action": 20.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S3": {
+          "weight": 0.15,
+          "window_seconds": 5.0,
+          "switch_background": 0.0,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S4": {
+          "weight": 0.25,
+          "window_seconds": 3.33,
+          "switch_background": 0.25,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        }
+      },
+      "votes": {
+        "weight": {
+          "0.15": 2,
+          "0.35": 1,
+          "0.25": 1
+        },
+        "window_seconds": {
+          "5.0": 2,
+          "2.0": 1,
+          "3.33": 1
+        },
+        "switch_background": {
+          "0.0": 2,
+          "0.25": 2
+        },
+        "switch_action": {
+          "8.0": 3,
+          "20.0": 1
+        },
+        "min_action_seconds": {
+          "0.67": 4
+        },
+        "prototype_weight": {
+          "0.2": 4
+        }
+      },
+      "tuned_on_all_videos": {
+        "config": {
+          "weight": 0.25,
+          "window_seconds": 3.33,
+          "switch_background": 0.25,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "score_optimistic": {
+          "Acc": 25.950360288230584,
+          "Edit": 43.14890084874954,
+          "F1@10": 36.701030927835056,
+          "F1@25": 28.865979381443303,
+          "F1@50": 17.319587628865982,
+          "Avg": 30.397171815024898,
+          "Segments": 26.25
+        }
+      }
+    },
+    "no_state_change": {
+      "held_out": {
+        "Acc": 22.66773418734988,
+        "Edit": 34.807621176200875,
+        "F1@10": 27.578475336322867,
+        "F1@25": 18.83408071748879,
+        "F1@50": 11.434977578475337,
+        "Avg": 23.06457779916755,
+        "Segments": 25.571428571428573
+      },
+      "chosen_per_fold": {
+        "S1": {
+          "weight": 0.0,
+          "window_seconds": 2.0,
+          "switch_background": 0.0,
+          "switch_action": 20.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S2": {
+          "weight": 0.0,
+          "window_seconds": 2.0,
+          "switch_background": 0.0,
+          "switch_action": 20.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S3": {
+          "weight": 0.0,
+          "window_seconds": 2.0,
+          "switch_background": 0.0,
+          "switch_action": 20.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S4": {
+          "weight": 0.0,
+          "window_seconds": 2.0,
+          "switch_background": 0.25,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.0
+        }
+      },
+      "votes": {
+        "weight": {
+          "0.0": 4
+        },
+        "window_seconds": {
+          "2.0": 4
+        },
+        "switch_background": {
+          "0.0": 3,
+          "0.25": 1
+        },
+        "switch_action": {
+          "20.0": 3,
+          "8.0": 1
+        },
+        "min_action_seconds": {
+          "0.67": 4
+        },
+        "prototype_weight": {
+          "0.2": 3,
+          "0.0": 1
+        }
+      },
+      "tuned_on_all_videos": {
+        "config": {
+          "weight": 0.0,
+          "window_seconds": 2.0,
+          "switch_background": 0.25,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "score_optimistic": {
+          "Acc": 22.975180144115292,
+          "Edit": 36.040971691706986,
+          "F1@10": 29.14349276974416,
+          "F1@25": 21.357063403781982,
+          "F1@50": 12.458286985539486,
+          "Avg": 24.39499899897758,
+          "Segments": 22.714285714285715
+        }
+      }
+    },
+    "reversed_states_control": {
+      "held_out": {
+        "Acc": 20.044835868694957,
+        "Edit": 35.19234029845735,
+        "F1@10": 22.508038585209004,
+        "F1@25": 16.291532690246516,
+        "F1@50": 8.360128617363344,
+        "Avg": 20.479375211994235,
+        "Segments": 27.0
+      },
+      "chosen_per_fold": {
+        "S1": {
+          "weight": 0.1,
+          "window_seconds": 2.67,
+          "switch_background": 0.0,
+          "switch_action": 20.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S2": {
+          "weight": 0.15,
+          "window_seconds": 2.67,
+          "switch_background": 0.0,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S3": {
+          "weight": 0.1,
+          "window_seconds": 2.67,
+          "switch_background": 0.0,
+          "switch_action": 20.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "S4": {
+          "weight": 0.1,
+          "window_seconds": 2.67,
+          "switch_background": 0.25,
+          "switch_action": 8.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        }
+      },
+      "votes": {
+        "weight": {
+          "0.1": 3,
+          "0.15": 1
+        },
+        "window_seconds": {
+          "2.67": 4
+        },
+        "switch_background": {
+          "0.0": 3,
+          "0.25": 1
+        },
+        "switch_action": {
+          "20.0": 2,
+          "8.0": 2
+        },
+        "min_action_seconds": {
+          "0.67": 4
+        },
+        "prototype_weight": {
+          "0.2": 4
+        }
+      },
+      "tuned_on_all_videos": {
+        "config": {
+          "weight": 0.1,
+          "window_seconds": 2.67,
+          "switch_background": 0.0,
+          "switch_action": 20.0,
+          "min_action_seconds": 0.67,
+          "prototype_weight": 0.2
+        },
+        "score_optimistic": {
+          "Acc": 20.935148118494794,
+          "Edit": 36.34026952262078,
+          "F1@10": 24.12280701754386,
+          "F1@25": 16.447368421052634,
+          "F1@50": 9.429824561403509,
+          "Avg": 21.455083528223117,
+          "Segments": 28.0
+        }
+      }
+    }
+  }
+}

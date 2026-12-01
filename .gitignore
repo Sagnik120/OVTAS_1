@@ -1,39 +1,72 @@
-# --- Python ---
+# --- Python & Packaging ---
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 *.egg-info/
 .eggs/
 build/
 dist/
 .Python
+pip-wheel-metadata/
 
-# --- Virtual environments ---
+# --- Virtual environments & secrets ---
 .venv/
 venv/
 env/
+ENV/
+.env
+.env.*
+!.env.example
 
-# --- Testing / coverage ---
+# --- Testing, linting & notebooks ---
 .pytest_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+.tox/
+.nox/
+.ipynb_checkpoints/
 
-# --- Editors / OS ---
+# --- Editors & OS ---
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 .DS_Store
+._*
 Thumbs.db
 
-# --- Project-specific outputs (large / regenerable, don't commit) ---
-/outputs/
+# --- Project data, outputs & logs ---
 /data/
+/outputs/
+logs/
+*.log
+
+# --- Arrays, checkpoints, model weights & caches ---
+.cache/
 *.npz
+*.npy
 *.pt
 *.pth
 *.ckpt
-
-# --- Downloaded model weights / caches ---
-.cache/
+*.safetensors
 *.bin
+*.h5
+*.hdf5
+*.onnx
+
+# --- Snapshots, thesis drafts, presentations & archival visualizations ---
+/snapshots/
+/thesis/
+/Sem_1_Thesis_report/
+/sem_3_PPT/
+/results/**/archive_pre_audit/
+
+# --- Stray root documents & diagrams ---
+/*.pdf
+/*.png

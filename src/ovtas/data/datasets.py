@@ -140,7 +140,7 @@ class GTEADataset(BaseTASDataset):
             raise FileNotFoundError(
                 f"GTEA mapping.txt not found at {self.mapping_path}. "
                 "See ovtas.data.datasets module docstring for the "
-                "expected directory layout, or scripts/download_gtea.py "
+                "expected directory layout, or scripts/data/download_gtea.py "
                 "for download instructions."
             )
         self._label_names = _read_mapping_file(self.mapping_path)
@@ -394,3 +394,21 @@ class GTEAVerbDataset(GTEADataset):
             label_names=self.label_names(),
             frames_dir_or_video_path=anno.frames_dir_or_video_path,
         )
+
+
+#: Datasets whose labels are collapsed from a finer compound label space,
+#: as ``dataset name -> (compound -> target mapping, ordered target names)``.
+#: OVTAS++'s compound-grounded encoding needs this to build its text side.
+COMPOUND_MAPPINGS: Dict[str, Tuple[Dict[str, str], List[str]]] = {
+    "gtea_verb11": (_GTEA_COMPOUND_TO_VERB, _GTEA_VERB11_NAMES),
+}
+
+
+def compound_mapping(dataset_name: str) -> Tuple[Dict[str, str], List[str]]:
+    """Return the compound-to-target mapping registered for ``dataset_name``."""
+    if dataset_name not in COMPOUND_MAPPINGS:
+        raise KeyError(
+            f"No compound label mapping for dataset {dataset_name!r}; OVTAS++ "
+            f"needs one. Available: {sorted(COMPOUND_MAPPINGS)}"
+        )
+    return COMPOUND_MAPPINGS[dataset_name]

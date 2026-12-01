@@ -1,0 +1,37 @@
+# OVTAS v4.5 -- ONE universal configuration for every dataset.
+#
+# Same model as v4.4 (denoised time scale tau), but "no action" is treated like any
+# other label: switching to or from it costs the same as an action-to-action switch.
+#
+# v4.4: the per-video time scale tau is measured after one
+# noise-removal step (embeddings averaged over tau, then tau re-measured), so
+# tau follows the pace of actions rather than frame-level noise.
+#
+# Values selected by strictly nested leave-one-subject-out cross-validation on
+# GTEA only (scripts/analysis/cross_validate_ovtas_v4_3.py --tau-denoise-steps 1 --tie-background;
+# held-out Avg 48.70), then FROZEN before any other dataset was evaluated with
+# v4.5. See results/v4_5_FROZEN_RECORD.md. Do not edit.
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+ovtas_v4_3:
+  state_change:
+    enabled: true
+    weight: 0.35            # CV: 4/4
+    use_label_object: false
+  timing:                   # all in units of the denoised tau
+    smoothing_window: 0.5   # CV: 3/4
+    state_window: 1.5       # CV: 4/4
+    min_action: 0.57        # CV: 4/4
+    min_background: 0.28
+    prototype_min: 1.7
+    switch_background: 0.12 # = switch_action (tied, not tuned)
+    switch_action: 0.12     # CV: 4/4
+    tau_level: 0.5
+    tau_denoise_steps: 1
+  tau_self: 0.05
+  fusion_weight: 0.5
+  prototype_weight: 0.2

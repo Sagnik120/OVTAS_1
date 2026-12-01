@@ -1,0 +1,24 @@
+# OVTAS v4.2 for ANY video (used by scripts/pipeline/segment_video.py).
+#
+# Neutral wording only: no dataset-specific templates or background text.
+# The frame rate is read from the video file, and every duration below is
+# in seconds. Numeric values are the GTEA cross-validated ones; they have
+# not been validated on other datasets yet, so treat them as a starting
+# point.
+
+architecture: ovtas_v4_2
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+data:
+  name: video              # not a registered dataset: labels come from the command line
+  frame_stride: 1          # raise (e.g. 2) to halve the work on long / high-fps videos
+  max_frames: null
+
+ovtas_v4_2:
+  labels:
+    background_label: null # set via --background-label if your label list has one
+  # every other section uses the neutral defaults in src/ovtas/ovtas_v4_2/config.py

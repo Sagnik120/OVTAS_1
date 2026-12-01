@@ -11,6 +11,7 @@ files), only Pillow is needed for that path.
 from __future__ import annotations
 
 import os
+import warnings
 from typing import List
 
 import numpy as np
@@ -75,6 +76,12 @@ def extract_frames_from_video(
                 frame_rgb = frame_bgr[:, :, ::-1]  # BGR -> RGB
                 frames.append(Image.fromarray(frame_rgb.astype(np.uint8)))
                 if max_frames is not None and len(frames) >= max_frames:
+                    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+                    if total > idx + 1:
+                        warnings.warn(
+                            f"{video_path}: stopped at max_frames={max_frames} "
+                            f"({idx + 1} of {total} frames read); the rest of the video is ignored."
+                        )
                     break
             idx += 1
     finally:
@@ -86,5 +93,8 @@ def load_frames(path: str, stride: int = 1, max_frames: int = None) -> List["Ima
     """Dispatch to directory- or video-based loading based on ``path``."""
     if os.path.isdir(path):
         frames = load_frames_from_directory(path, stride=stride)
-        return frames[:max_frames] if max_frames is not None else frames
+        if max_frames is not None and len(frames) > max_frames:
+            warnings.warn(f"{path}: keeping {max_frames} of {len(frames)} frames (max_frames).")
+            frames = frames[:max_frames]
+        return frames
     return extract_frames_from_video(path, stride=stride, max_frames=max_frames)

@@ -1,0 +1,56 @@
+# OVTAS++ on GTEA (11-verb protocol) with SigLIP-Large.
+#
+#   Stage 1  CGE      Compound-Grounded Encoding
+#                     74 compound "<verb> <noun>" prompts x 5 templates,
+#                     ensembled, encoded, then log-sum-exp pooled down to
+#                     the 11 verb classes. The collapse to verbs happens
+#                     AFTER the encoder, not before it.
+#   Stage 2  FAES++   Calibrated Attention Fusion
+#                     temperature-scaled windowed self-attention and a
+#                     unit-matched convex blend of raw / smoothed similarity.
+#   Stage 3  TC-SMTS  Temporally-Coherent SMTS
+#                     row-standardized scores decoded with an
+#                     order-agnostic Viterbi pass (optimal transport is
+#                     off by default; see TCSMTSConfig for why).
+#
+# These are the parameters behind the reported GTEA numbers (Avg 32.04).
+
+architecture: ovtas_plus_plus
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+data:
+  name: gtea_verb11
+  root: data/gtea
+  frame_stride: 1
+  max_frames: 2200
+  prompt_dataset: gtea
+
+# Stage 1: CGE (74 compounds x 5 templates, pooled to 11 verbs)
+grounding:
+  pool_temperature: 0.01  # -> 0 approaches a hard max over each verb group
+
+# Stage 2: FAES++
+faes_pp:
+  enabled: true
+  tau_self: 0.05          # explicit attention temperature; NOT 1/sqrt(D)
+  fusion_weight: 0.5      # S' = (1-w) * S_raw + w * S_smooth
+  temporal_window: 15     # attention window radius in frames
+
+# Stage 3: TC-SMTS
+tc_smts:
+  switch_penalty: 3.0     # Viterbi label-switch cost (order-agnostic)
+  standardize_cost: true
+  use_transport: false    # set true to put unbalanced OT before Viterbi
+  # Only read when use_transport is true:
+  epsilon: 0.07
+  rho: 0.0
+  lambda_actions: 0.2
+  sinkhorn_iters: 150
+
+shuffle_actions: true
+seed: 0
+output_dir: outputs/gtea/predictions/ovtas_plus_plus

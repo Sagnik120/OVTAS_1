@@ -1,0 +1,192 @@
+{
+  "tau_frames_median": 28.409226744272953,
+  "ovtas_v4_3": {
+    "held_out": {
+      "Acc": 47.16413130504404,
+      "Edit": 51.0412325984252,
+      "F1@10": 58.34896810506568,
+      "F1@25": 52.34521575984991,
+      "F1@50": 34.33395872420263,
+      "Avg": 48.64670129851749,
+      "Segments": 21.357142857142858
+    },
+    "chosen_per_fold": {
+      "S1": {
+        "weight": 0.35,
+        "state_window": 1.5,
+        "smoothing_window": 0.5,
+        "min_action": 0.57,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.2
+      },
+      "S2": {
+        "weight": 0.35,
+        "state_window": 1.5,
+        "smoothing_window": 0.5,
+        "min_action": 0.57,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.2
+      },
+      "S3": {
+        "weight": 0.35,
+        "state_window": 1.5,
+        "smoothing_window": 0.5,
+        "min_action": 0.57,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.0
+      },
+      "S4": {
+        "weight": 0.35,
+        "state_window": 1.5,
+        "smoothing_window": 0.5,
+        "min_action": 0.57,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.2
+      }
+    },
+    "votes": {
+      "weight": {
+        "0.35": 4
+      },
+      "state_window": {
+        "1.5": 4
+      },
+      "smoothing_window": {
+        "0.5": 4
+      },
+      "min_action": {
+        "0.57": 4
+      },
+      "switch_action": {
+        "0.12": 4
+      },
+      "switch_background": {
+        "0.12": 4
+      },
+      "share_min": {
+        "0.2": 3,
+        "0.0": 1
+      }
+    },
+    "tuned_on_all_videos": {
+      "config": {
+        "weight": 0.35,
+        "state_window": 1.5,
+        "smoothing_window": 0.5,
+        "min_action": 0.57,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.2
+      },
+      "score_optimistic": {
+        "Acc": 47.61248999199359,
+        "Edit": 51.86845144583039,
+        "F1@10": 59.50570342205324,
+        "F1@25": 53.2319391634981,
+        "F1@50": 34.98098859315589,
+        "Avg": 49.43991452330624,
+        "Segments": 20.857142857142858
+      }
+    }
+  },
+  "no_state_cue": {
+    "held_out": {
+      "Acc": 41.46357085668535,
+      "Edit": 40.64006344164461,
+      "F1@10": 41.84008762322015,
+      "F1@25": 37.897042716319824,
+      "F1@50": 23.001095290251918,
+      "Avg": 36.968371985624366,
+      "Segments": 16.285714285714285
+    },
+    "chosen_per_fold": {
+      "S1": {
+        "weight": 0.0,
+        "state_window": 0.7,
+        "smoothing_window": 0.85,
+        "min_action": 1.0,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.3
+      },
+      "S2": {
+        "weight": 0.0,
+        "state_window": 0.7,
+        "smoothing_window": 0.85,
+        "min_action": 1.0,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.3
+      },
+      "S3": {
+        "weight": 0.0,
+        "state_window": 0.7,
+        "smoothing_window": 0.85,
+        "min_action": 0.35,
+        "switch_action": 0.06,
+        "switch_background": 0.06,
+        "share_min": 0.3
+      },
+      "S4": {
+        "weight": 0.0,
+        "state_window": 0.7,
+        "smoothing_window": 0.3,
+        "min_action": 0.35,
+        "switch_action": 0.06,
+        "switch_background": 0.06,
+        "share_min": 0.3
+      }
+    },
+    "votes": {
+      "weight": {
+        "0.0": 4
+      },
+      "state_window": {
+        "0.7": 4
+      },
+      "smoothing_window": {
+        "0.85": 3,
+        "0.3": 1
+      },
+      "min_action": {
+        "1.0": 2,
+        "0.35": 2
+      },
+      "switch_action": {
+        "0.12": 2,
+        "0.06": 2
+      },
+      "switch_background": {
+        "0.12": 2,
+        "0.06": 2
+      },
+      "share_min": {
+        "0.3": 4
+      }
+    },
+    "tuned_on_all_videos": {
+      "config": {
+        "weight": 0.0,
+        "state_window": 0.7,
+        "smoothing_window": 0.85,
+        "min_action": 1.0,
+        "switch_action": 0.12,
+        "switch_background": 0.12,
+        "share_min": 0.3
+      },
+      "score_optimistic": {
+        "Acc": 42.81505204163331,
+        "Edit": 41.68437171519326,
+        "F1@10": 43.13280363223609,
+        "F1@25": 39.500567536889896,
+        "F1@50": 25.87968217934166,
+        "Avg": 38.60249542105883,
+        "Segments": 15.035714285714286
+      }
+    }
+  }
+}

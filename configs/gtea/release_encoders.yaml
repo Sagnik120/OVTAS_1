@@ -1,0 +1,38 @@
+# The 14 VLMs of the OVTAS paper, using the AUTHORS' released GTEA frame features
+# (data/ovtas_release/action_seg_vlm_feats/gtea_vlm_feats/<release_dir>/).
+# Our text prompts are encoded with the same model (`encoder`), so image and text
+# embeddings come from one model. Imported to outputs/gtea/release_embeddings/<tag>/
+# by scripts/data/import_release_features.py.
+
+release_root: data/ovtas_release/action_seg_vlm_feats/gtea_vlm_feats
+base_config: configs/gtea/verb11_baseline.yaml
+
+encoders:
+  - {tag: openclip_b32, paper_row: openclip_m1, release_dir: 1_laion_CLIP-ViT-B-32-laion2B-s34B-b79K,
+     encoder: {name: openclip, model_name: ViT-B-32, pretrained: laion2b_s34b_b79k, batch_size: 32}}
+  - {tag: openclip_b16, paper_row: openclip_m2, release_dir: 2_laion_CLIP-ViT-B-16-laion2B-s34B-b88K,
+     encoder: {name: openclip, model_name: ViT-B-16, pretrained: laion2b_s34b_b88k, batch_size: 32}}
+  - {tag: openclip_l14, paper_row: openclip_m3, release_dir: 3_laion_CLIP-ViT-L-14-laion2B-s32B-b82K,
+     encoder: {name: openclip, model_name: ViT-L-14, pretrained: laion2b_s32b_b82k, batch_size: 16}}
+  - {tag: openclip_h14, paper_row: openclip_m4, release_dir: 4_laion_CLIP-ViT-H-14-laion2B-s32B-b79K,
+     encoder: {name: openclip, model_name: ViT-H-14, pretrained: laion2b_s32b_b79k, batch_size: 8}}
+  - {tag: openclip_g14, paper_row: openclip_m5, release_dir: 5_laion_CLIP-ViT-g-14-laion2B-s34B-b88K,
+     encoder: {name: openclip, model_name: ViT-g-14, pretrained: laion2b_s34b_b88k, batch_size: 8}}
+  - {tag: clip_b32, paper_row: clip_m1, release_dir: 6_openai_clip-vit-base-patch32,
+     encoder: {name: clip, model_name: ViT-B-32, pretrained: openai, batch_size: 32}}
+  - {tag: clip_b16, paper_row: clip_m2, release_dir: 7_openai_clip-vit-base-patch16,
+     encoder: {name: clip, model_name: ViT-B-16, pretrained: openai, batch_size: 32}}
+  - {tag: clip_l14, paper_row: clip_m3, release_dir: 8_openai_clip-vit-large-patch14,
+     encoder: {name: clip, model_name: ViT-L-14, pretrained: openai, batch_size: 16}}
+  - {tag: siglip_so400m_p14, paper_row: siglip_m3, release_dir: 9_google_siglip-so400m-patch14-384,
+     encoder: {name: siglip, model_name: google/siglip-so400m-patch14-384, batch_size: 8}}
+  - {tag: siglip_so400m_p16, paper_row: siglip_m1, release_dir: 10_google_siglip-so400m-patch16-256-i18n,
+     encoder: {name: siglip, model_name: google/siglip-so400m-patch16-256-i18n, batch_size: 8}}
+  - {tag: siglip_large, paper_row: siglip_m2, release_dir: 11_google_siglip-large-patch16-384,
+     encoder: {name: siglip, model_name: google/siglip-large-patch16-384, batch_size: 16}}
+  - {tag: pecore_b16, paper_row: pecore_m1, release_dir: 12_PE-Core-B16-224,
+     encoder: {name: openclip, model_name: PE-Core-B-16, pretrained: meta, batch_size: 32}}
+  - {tag: pecore_l14, paper_row: pecore_m2, release_dir: 13_PE-Core-L14-336,
+     encoder: {name: openclip, model_name: PE-Core-L-14-336, pretrained: meta, batch_size: 16}}
+  - {tag: pecore_g14, paper_row: pecore_m3, release_dir: 14_PE-Core-G14-448,
+     encoder: {name: openclip, model_name: PE-Core-bigG-14-448, pretrained: meta, batch_size: 4}}

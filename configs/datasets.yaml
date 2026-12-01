@@ -1,0 +1,24 @@
+# Where each benchmark's labels and features live. Data locations only:
+# no model setting may depend on these entries.
+#
+#   labels:    MS-TCN layout (groundTruth/<video>.txt, mapping.txt)
+#   features:  per-frame VLM features (OVTAS authors' release layout)
+#   fps:       used only to print segment times in seconds
+#   compound_mapping: optional registered mapping from fine labels to the
+#                     evaluated classes (GTEA's 11-verb protocol)
+
+gtea:
+  labels: data/mstcn_release/labels/data/gtea
+  features: data/ovtas_release/action_seg_vlm_feats/gtea_vlm_feats/11_google_siglip-large-patch16-384
+  fps: 15
+  compound_mapping: gtea_verb11
+
+50salads:
+  labels: data/mstcn_release/labels/data/50salads
+  features: data/ovtas_release/action_seg_vlm_feats/50salads_vlm_feats/11_google_siglip-large-patch16-384
+  fps: 30
+
+breakfast:
+  labels: data/mstcn_release/labels/data/breakfast
+  features: data/ovtas_release/action_seg_vlm_feats/breakfast_dataset_vlm_feats/11_google_siglip-large-patch16-384
+  fps: 15

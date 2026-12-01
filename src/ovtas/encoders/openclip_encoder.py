@@ -69,6 +69,12 @@ class OpenCLIPEncoder(BaseVLMEncoder):
         self.model = self.model.to(self.device).eval()
         self._embed_dim = self.model.visual.output_dim
 
+        # CLIP trains with softmax InfoNCE over scale * cos (no bias);
+        # reapply the learned temperature so scores are calibrated.
+        _ls = getattr(self.model, "logit_scale", None)
+        self.logit_scale = float(_ls.exp().detach().cpu()) if _ls is not None else 1.0
+        self.logit_bias = 0.0
+
     @property
     def embed_dim(self) -> int:
         return self._embed_dim

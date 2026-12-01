@@ -35,6 +35,20 @@ class BaseVLMEncoder(abc.ABC):
     #: Human-readable name, e.g. "clip-vit-b32". Used in logs/configs.
     name: str = "base_vlm_encoder"
 
+    #: The VLM's own learned calibration of the cosine score into the
+    #: logit scale its contrastive objective was trained under
+    #: (``logit = scale * cos + bias``). Raw cosines from CLIP/SigLIP
+    #: occupy a narrow band around zero and are *not* comparable across
+    #: rows without this; downstream fusion and optimal-transport costs
+    #: both depend on the absolute scale, so the encoder must expose it
+    #: rather than silently dropping it.
+    logit_scale: float = 1.0
+    logit_bias: float = 0.0
+
+    def calibrate(self, similarity: np.ndarray) -> np.ndarray:
+        """Map raw cosine similarities into the VLM's trained logit space."""
+        return np.asarray(similarity, dtype=np.float64) * self.logit_scale + self.logit_bias
+
     @property
     @abc.abstractmethod
     def embed_dim(self) -> int:

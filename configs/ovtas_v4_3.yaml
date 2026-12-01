@@ -1,0 +1,35 @@
+# OVTAS v4.3 -- ONE universal configuration for every dataset.
+#
+# No dataset is named here. Wording is neutral; every window, minimum duration
+# and switch cost is a multiple of the video's own time scale tau
+# (autocorrelation length of its frame embeddings, estimated without labels).
+#
+# Values selected by strictly nested leave-one-subject-out cross-validation on
+# GTEA only (scripts/analysis/cross_validate_ovtas_v4_3.py; held-out Avg 47.22),
+# then FROZEN before any other dataset was evaluated with v4.3. See
+# results/v4_3_FROZEN_RECORD.md for the fingerprint. Do not edit: any change
+# invalidates the frozen 50 Salads / Breakfast results.
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+ovtas_v4_3:
+  # labels / no_action_labels / state verbs & prompts: neutral code defaults
+  state_change:
+    enabled: true
+    weight: 0.35            # CV: 3/4 folds (0.0-0.7 offered)
+    use_label_object: false
+  timing:                   # all in units of tau (per-video time scale)
+    smoothing_window: 0.5   # CV: 2/4 (0.5 / 0.85 offered)
+    state_window: 2.0       # CV: 4/4 (1.0-2.85 offered)
+    min_action: 1.0         # CV: split; all-video optimum
+    min_background: 0.28
+    prototype_min: 1.7
+    switch_background: 0.0  # CV: 3/4
+    switch_action: 0.25     # CV: 4/4 (0.06-0.46 offered)
+    tau_level: 0.5
+  tau_self: 0.05
+  fusion_weight: 0.5
+  prototype_weight: 0.2

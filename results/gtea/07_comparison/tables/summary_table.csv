@@ -1,0 +1,23 @@
+protocol,system,Acc,Edit,F1@10,F1@25,F1@50,Avg,Segments
+standard,OVTAS baseline,11.70,13.64,5.90,4.09,1.73,7.41,65.36
+standard,OVTAS+,23.89,13.01,9.10,6.56,3.60,11.23,92.61
+standard,OVTAS++,39.36,36.83,37.37,33.86,21.75,33.83,24.93
+standard,OVTAS v4,41.66,39.34,39.91,35.45,23.63,36.00,26.89
+standard,OVTAS v4.1,42.61,40.79,41.29,37.50,25.89,37.62,26.82
+standard,OVTAS v4.2,47.61,50.16,55.64,50.26,34.54,47.64,25.14
+standard,"Vision-free floor (alternate bg/take, 34 fr)",20.47,26.05,23.15,19.70,9.54,19.78,33.32
+standard,"OVTAS v4, held-out (leave-one-subject-out CV)",40.90,38.77,38.65,34.50,22.05,34.97,28.25
+standard,"OVTAS v4.1, held-out (strictly nested CV)",42.54,40.61,40.80,36.79,24.30,37.01,26.89
+standard,"OVTAS v4.2, held-out (strictly nested CV)",46.83,47.03,55.01,48.74,33.16,46.15,29.75
+standard,"OVTAS paper (SigLIP-M2, same encoder) [protocol not stated]",28.10,51.10,21.30,13.80,5.40,23.90,
+standard,Ground truth,,,,,,,32.82
+background_included,OVTAS baseline,11.70,15.61,7.13,4.73,1.89,8.21,65.36
+background_included,OVTAS+,23.89,16.51,9.68,6.66,3.36,12.02,92.61
+background_included,OVTAS++,39.36,33.73,35.37,31.17,20.78,32.08,24.93
+background_included,OVTAS v4,41.66,53.16,43.06,32.89,20.69,38.29,26.89
+background_included,OVTAS v4.1,42.61,54.16,43.71,34.49,21.92,39.38,26.82
+background_included,OVTAS v4.2,47.61,49.93,49.29,41.53,27.85,43.24,25.14
+background_included,"Vision-free floor (alternate bg/take, 34 fr)",20.47,51.28,36.39,26.13,11.34,29.12,33.32
+background_included,"OVTAS v4, held-out (leave-one-subject-out CV)",41.61,53.66,43.17,35.61,20.26,38.86,26.75
+background_included,"OVTAS paper (SigLIP-M2, same encoder) [protocol not stated]",28.10,51.10,21.30,13.80,5.40,23.90,
+background_included,Ground truth,,,,,,,32.82

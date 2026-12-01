@@ -1,7 +1,7 @@
 """
 Stage 2 (Proposed): FAES+ (Frame-Action Embedding Similarity with Attention Refinement).
 
-As specified in OVTAS+ (OVTAS_1.png):
+As specified in OVTAS+ (results/gtea/02_ovtas_plus/architecture/OVTAS_plus.png):
     1. Multi-Modal Encoding (Stage 1):
        X in R^{T x D} : row-wise L2-normalized frame embeddings.
        A in R^{K x D} : row-wise L2-normalized action-text embeddings.

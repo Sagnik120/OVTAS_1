@@ -1,0 +1,9 @@
+protocol,baseline,Acc,Edit,F1@10,F1@25,F1@50,Avg,Segments
+standard,Random (5 seeds),9.15,2.16,0.15,0.00,0.00,2.29,1013.31
+background_included,Random (5 seeds),9.15,3.40,0.66,0.15,0.05,2.68,1013.31
+standard,ES-Mean,18.19,10.95,12.46,8.10,4.67,10.88,4.14
+background_included,ES-Mean,18.19,6.37,7.73,5.02,2.90,8.04,4.14
+standard,ES-Vote,18.36,10.51,12.52,7.82,3.76,10.60,4.04
+background_included,ES-Vote,18.36,6.13,7.75,4.84,2.33,7.88,4.04
+standard,ES-NRP,14.17,16.81,14.87,11.99,6.24,12.82,11.00
+background_included,ES-NRP,14.17,10.33,10.11,8.15,4.24,9.40,11.00

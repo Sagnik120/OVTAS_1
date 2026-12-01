@@ -1,0 +1,65 @@
+# OVTAS v4.2 on 50 Salads -- FROZEN before any 50 Salads result was computed (2026-10-23).
+#
+# Purpose: an unseen-dataset test. Every numeric setting is copied unchanged from
+# configs/gtea/verb11_ovtas_v4_2.yaml (tuned only on GTEA). Nothing below may be
+# changed after looking at 50 Salads scores; any later variant must be reported
+# separately as "tuned on 50 Salads".
+#
+# Decisions fixed a priori (not tuned):
+#   * Wording: neutral code defaults (src/ovtas/ovtas_v4_2/config.py). GTEA's label
+#     templates say "egocentric"/"first-person", which does not describe 50 Salads'
+#     top-down camera, so they are not reused.
+#   * Background: 50 Salads has no background class, only the bookkeeping labels
+#     action_start / action_end (idle time before the first / after the last action).
+#     v4.2 predicts one neutral "background" class; predicted background before the
+#     first predicted action becomes action_start, after the last becomes action_end
+#     (scripts/analysis/run_50salads_frozen.py).
+#   * Evaluation: standard MS-TCN protocol for 50 Salads -- action_start and
+#     action_end (and any predicted "background") are excluded from Edit/F1; accuracy
+#     counts all frames. Background-included numbers are also reported.
+#   * Labels: the 17 action classes are used as given ("cut_tomato" -> "cutting
+#     tomato"), each its own class; no compound grouping.
+#   * Video frame rate 30 fps (features and labels are per raw frame).
+#   * Features: OVTAS authors' released SigLIP-Large features (same encoder as GTEA).
+
+architecture: ovtas_v4_2
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+data:
+  name: 50salads
+  root: data/mstcn_release/labels/data/50salads
+  fps: 30
+  frame_stride: 1
+  max_frames: null
+
+ovtas_v4_2:
+  labels:
+    background_label: background
+    # templates / background_prompts: neutral code defaults
+    pool_temperature: 0.01
+    background_bias: 0.0
+  state_change:            # identical to GTEA
+    enabled: true
+    weight: 0.25
+    window_seconds: 3.33
+    use_label_object: false
+  smoothing:               # identical to GTEA
+    tau_self: 0.05
+    fusion_weight: 0.5
+    window_seconds: 1.0
+  decoder:                 # identical to GTEA
+    switch_background: 0.0
+    switch_action: 8.0
+    min_background_seconds: 0.33
+    min_action_seconds: 0.67
+  prototypes:              # identical to GTEA
+    weight: 0.2
+    iterations: 1
+    min_seconds: 2.0
+
+seed: 0
+output_dir: results/50salads/06_ovtas_v4_2

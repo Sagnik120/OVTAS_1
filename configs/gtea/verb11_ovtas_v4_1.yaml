@@ -1,0 +1,69 @@
+# OVTAS v4.1 on GTEA (11-verb protocol) with SigLIP-Large.
+#
+#   Stages 1-2  as OVTAS v4 (CGE, table-overview background prompts, FAES++)
+#   Stage 3     background-grammar minimum-duration Viterbi
+#   Stage 3b    per-video prototype refinement: decode, average each class's
+#               frames into a prototype, re-score, re-decode (label-free)
+#
+# Values below were tuned on all 28 videos with decoder and prototype weight
+# searched jointly. The reported performance is the strictly nested
+# leave-one-subject-out estimate of that procedure:
+#   scripts/analysis/cross_validate_ovtas_v4_1.py
+# See results/gtea/05_ovtas_v4_1/analysis.md.
+
+architecture: ovtas_v4_1
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+data:
+  name: gtea_verb11
+  root: data/gtea
+  frame_stride: 1
+  max_frames: 2200
+  prompt_dataset: gtea
+
+# Stage 1: CGE
+grounding:
+  pool_temperature: 0.01
+
+# Stage 1b: background scoring
+background:
+  table_prompts: true     # replace OVTAS++'s "nothing happening" prompts with these:
+  prompts:                # GTEA-specific scene description; change per dataset
+    - "a first-person view of a table with food items."
+    - "an egocentric photo of a kitchen table with jars and bread."
+    - "a top-down view of a cluttered table."
+    - "a table with ingredients on it."
+  bias: 0.0               # added to the row-standardized background score
+  change_weight: 0.0      # visual-change cue: off (CV chose 0 in 3/4 folds)
+  change_window: 15       # +/- frames compared by the visual-change cue
+
+# Stage 2: FAES++
+faes_pp:
+  enabled: true
+  tau_self: 0.05
+  fusion_weight: 0.5
+  temporal_window: 15
+
+# Stage 3: background-grammar, minimum-duration Viterbi
+duration_decoder:
+  switch_background: 0.0  # background <-> action switch cost
+  switch_action: 20.0     # action -> action switch cost
+  min_background: 5       # frames
+  min_action: 10          # frames
+
+# Stage 3b: prototype refinement (label-free, per video)
+prototypes:
+  weight: 0.2             # S' = 0.8 * S_text + 0.2 * S_prototype
+  iterations: 1
+  min_frames: 30          # a class needs 30 predicted frames to get a prototype
+
+# Optional explicit-duration decoder; off (lower nested-CV score, see analysis.md)
+semi_markov:
+  enabled: false
+
+seed: 0
+output_dir: outputs/gtea/predictions/ovtas_v4_1

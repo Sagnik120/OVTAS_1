@@ -1,5 +1,6 @@
 """Temporal action segmentation evaluation metrics."""
 
+from ovtas.metrics.standard_protocol import evaluate_dataset
 from ovtas.metrics.segmentation_metrics import (
     Segment,
     SegmentationScores,
@@ -11,6 +12,7 @@ from ovtas.metrics.segmentation_metrics import (
 )
 
 __all__ = [
+    "evaluate_dataset",
     "Segment",
     "SegmentationScores",
     "compute_all_metrics",

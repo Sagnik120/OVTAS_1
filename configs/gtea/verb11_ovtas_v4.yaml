@@ -1,0 +1,59 @@
+# OVTAS v4 on GTEA (11-verb protocol) with SigLIP-Large.
+#
+#   Stage 1   CGE      74 compound prompts x 5 templates, pooled to 11 verbs
+#   Stage 1b  BG       background scored with table-overview prompts
+#                      plus a visual-change cue
+#   Stage 2   FAES++   calibrated attention fusion (unchanged from OVTAS++)
+#   Stage 3   BG-HSMM  background-grammar, minimum-duration Viterbi
+#
+# background / duration_decoder values come from leave-one-subject-out
+# cross-validation under the standard protocol (background excluded from
+# Edit/F1): scripts/analysis/cross_validate_ovtas_v4.py --select-by standard.
+# See results/gtea/04_ovtas_v4/analysis.md.
+
+architecture: ovtas_v4
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+data:
+  name: gtea_verb11
+  root: data/gtea
+  frame_stride: 1
+  max_frames: 2200
+  prompt_dataset: gtea
+
+# Stage 1: CGE
+grounding:
+  pool_temperature: 0.01
+
+# Stage 1b: background scoring
+background:
+  table_prompts: true     # replace OVTAS++'s "nothing happening" prompts with these:
+  prompts:                # GTEA-specific scene description; change per dataset
+    - "a first-person view of a table with food items."
+    - "an egocentric photo of a kitchen table with jars and bread."
+    - "a top-down view of a cluttered table."
+    - "a table with ingredients on it."
+  bias: 0.0               # added to the row-standardized background score
+  change_weight: 0.0      # visual-change cue: off (CV chose 0 in 3/4 folds)
+  change_window: 15       # +/- frames compared by the visual-change cue
+
+# Stage 2: FAES++
+faes_pp:
+  enabled: true
+  tau_self: 0.05
+  fusion_weight: 0.5
+  temporal_window: 15
+
+# Stage 3: background-grammar, minimum-duration Viterbi
+duration_decoder:
+  switch_background: 0.25 # background <-> action switch cost
+  switch_action: 20.0     # action -> action switch cost
+  min_background: 5       # frames
+  min_action: 10          # frames
+
+seed: 0
+output_dir: outputs/gtea/predictions/ovtas_v4

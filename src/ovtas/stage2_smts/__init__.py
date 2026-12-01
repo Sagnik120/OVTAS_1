@@ -9,7 +9,17 @@ from ovtas.stage2_smts.asot_decoder import (
     temporal_prior,
     visual_cost,
 )
-from ovtas.stage2_smts.sinkhorn import SinkhornResult, log_sinkhorn
+from ovtas.stage2_smts.sinkhorn import (
+    SinkhornResult,
+    log_sinkhorn,
+    unbalanced_log_sinkhorn,
+)
+from ovtas.stage2_smts.tc_smts import (
+    TCSMTSConfig,
+    TCSMTSOutput,
+    decode_tc_smts,
+    viterbi_decode,
+)
 
 __all__ = [
     "ASOTConfig",
@@ -21,4 +31,9 @@ __all__ = [
     "visual_cost",
     "SinkhornResult",
     "log_sinkhorn",
+    "unbalanced_log_sinkhorn",
+    "TCSMTSConfig",
+    "TCSMTSOutput",
+    "decode_tc_smts",
+    "viterbi_decode",
 ]

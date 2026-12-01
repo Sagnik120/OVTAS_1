@@ -9,6 +9,7 @@ for a fair, apples-to-apples comparison against the full pipeline:
     (2) es_mean         - EqualSplitsMeanBaseline
     (3) es_vote          - EqualSplitsVoteBaseline
     (4) es_nrp            - EqualSplitsNRPBaseline
+    (diagnostic) alternating_prior - AlternatingPriorBaseline (vision-free floor)
 
 New baselines register themselves against :data:`BASELINES` with
 ``@BASELINES.register("name")`` -- see ``random_uniform.py`` or
@@ -21,6 +22,7 @@ from ovtas.baselines.equal_splits import (
     EqualSplitsVoteBaseline,
     bin_edges,
 )
+from ovtas.baselines.alternating_prior import AlternatingPriorBaseline
 from ovtas.baselines.random_uniform import RandomUniformBaseline
 from ovtas.baselines.registry import BASELINES
 
@@ -39,4 +41,5 @@ __all__ = [
     "EqualSplitsMeanBaseline",
     "EqualSplitsVoteBaseline",
     "EqualSplitsNRPBaseline",
+    "AlternatingPriorBaseline",
 ]

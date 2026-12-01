@@ -5,6 +5,18 @@ from ovtas.stage1_faes.faes_plus import (
     cross_attention_refinement,
     temporal_self_attention,
 )
+from ovtas.stage1_faes.faes_pp import (
+    FAESPlusPlusConfig,
+    FAESPlusPlusOutput,
+    compute_faes_pp,
+    temperature_self_attention,
+)
+from ovtas.stage1_faes.grounding import (
+    CompoundGrounding,
+    compound_prompts,
+    encode_label_ensemble,
+    logsumexp_pool,
+)
 from ovtas.stage1_faes.prompts import (
     PROMPT_BUILDERS,
     PromptTemplate,
@@ -23,6 +35,14 @@ __all__ = [
     "FAESPlusConfig",
     "FAESPlusOutput",
     "compute_faes_plus",
+    "FAESPlusPlusConfig",
+    "FAESPlusPlusOutput",
+    "compute_faes_pp",
+    "temperature_self_attention",
+    "CompoundGrounding",
+    "compound_prompts",
+    "encode_label_ensemble",
+    "logsumexp_pool",
     "temporal_self_attention",
     "cross_attention_refinement",
     "l2_normalize",

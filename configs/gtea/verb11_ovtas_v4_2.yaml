@@ -1,0 +1,75 @@
+# OVTAS v4.2 on GTEA (11-verb protocol) with SigLIP-Large.
+#
+#   Stage 1   74 compound prompts x templates, pooled to 11 verbs (CGE)
+#   Stage 1c  object-state-change cue across frames (take vs put, open vs close)
+#   Stage 2   FAES++ temporal smoothing
+#   Stage 3   background-grammar minimum-duration Viterbi
+#   Stage 3b  per-video prototype refinement
+#
+# All durations are in SECONDS and converted with data.fps, so this config
+# means the same thing at any frame rate. Background is described neutrally
+# ("a video frame where nothing is happening"): no knowledge of what GTEA's
+# background looks like is used. A GTEA-specific table description was tested
+# and scored lower (held-out Avg 46.80 vs 47.64). The label templates still
+# mention the egocentric view; the code defaults are fully neutral
+# (see src/ovtas/ovtas_v4_2/config.py).
+#
+# Tuned values come from strictly nested leave-one-subject-out CV:
+#   scripts/analysis/cross_validate_ovtas_v4_2.py
+# See results/gtea/06_ovtas_v4_2/analysis.md.
+
+architecture: ovtas_v4_2
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+data:
+  name: gtea_verb11
+  root: data/gtea
+  fps: 15                  # GTEA videos are 15 fps
+  frame_stride: 1
+  max_frames: null         # never truncate videos
+  prompt_dataset: gtea
+
+ovtas_v4_2:
+  labels:
+    background_label: background
+    templates:             # GTEA is egocentric kitchen video
+      - "a photo of a person {}."
+      - "a video frame of someone {}."
+      - "a first-person view of {}."
+      - "an egocentric photo of a hand {}."
+      - "{}."
+    background_prompts:    # neutral: no knowledge of what GTEA's background looks like
+      - "a video frame where nothing is happening."
+      - "a person not doing anything."
+      - "an idle scene."
+    pool_temperature: 0.01
+    background_bias: 0.0
+
+  state_change:
+    enabled: true
+    weight: 0.25            # 4/4 folds
+    window_seconds: 3.33    # 4/4 folds (2.0-5.0 offered)
+    use_label_object: false
+
+  smoothing:
+    tau_self: 0.05
+    fusion_weight: 0.5
+    window_seconds: 1.0
+
+  decoder:
+    switch_background: 0.0  # 3/4 folds
+    switch_action: 8.0      # folds split 2/2 (8 vs 20); 8 is best on all videos
+    min_background_seconds: 0.33
+    min_action_seconds: 0.67
+
+  prototypes:
+    weight: 0.2
+    iterations: 1
+    min_seconds: 2.0
+
+seed: 0
+output_dir: outputs/gtea/predictions/ovtas_v4_2

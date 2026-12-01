@@ -70,6 +70,11 @@ class SiglipEncoder(BaseVLMEncoder):
         # Revisit if ever switching to an asymmetric SigLIP variant.
         self._embed_dim = self.model.config.text_config.hidden_size
 
+        # SigLIP parameterizes its sigmoid loss as sigma(scale * cos + bias);
+        # both are learned and must be reapplied at inference.
+        self.logit_scale = float(self.model.logit_scale.exp().detach().cpu())
+        self.logit_bias = float(self.model.logit_bias.detach().cpu())
+
     @property
     def embed_dim(self) -> int:
         return self._embed_dim

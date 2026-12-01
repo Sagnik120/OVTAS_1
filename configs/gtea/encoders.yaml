@@ -1,0 +1,37 @@
+# Every VLM encoder to extract GTEA (11-verb) frame embeddings for.
+# Read by scripts/pipeline/extract_all_embeddings.py.
+#
+#   base_config  dataset / frame-sampling settings shared by all encoders
+#   encoders     one entry per model; `encoder` is merged into the base
+#                config's `encoder` section. `out_dir` is optional and
+#                defaults to outputs/gtea/embeddings/<tag>.
+#
+# "Paper name" refers to the OVTAS paper's model table (M1/M2 variants).
+# Add or remove entries here; no code changes needed.
+
+base_config: configs/gtea/verb11_baseline.yaml
+
+encoders:
+  - tag: siglip_large            # paper: SigLIP-M2 (used for all results so far)
+    paper_row: siglip_m2            # key in configs/gtea/paper_reported.yaml
+    encoder: {name: siglip, model_name: google/siglip-large-patch16-384, batch_size: 16}
+    out_dir: outputs/gtea/embeddings_verb11   # already extracted; will be skipped
+
+  - tag: siglip_so400m           # paper: SigLIP-M1 (paper's best)
+    paper_row: siglip_m1            # key in configs/gtea/paper_reported.yaml
+    encoder: {name: siglip, model_name: google/siglip-so400m-patch16-256-i18n, batch_size: 8}
+
+  - tag: siglip_base             # smaller SigLIP, not in the paper
+    encoder: {name: siglip, model_name: google/siglip-base-patch16-224, batch_size: 32}
+
+  - tag: openclip_b32_laion2b    # paper: OpenCLIP-M1
+    paper_row: openclip_m1            # key in configs/gtea/paper_reported.yaml
+    encoder: {name: openclip, model_name: ViT-B-32, pretrained: laion2b_s34b_b79k, batch_size: 32}
+
+  - tag: clip_b32_openai         # paper: CLIP-M1
+    paper_row: clip_m1            # key in configs/gtea/paper_reported.yaml
+    encoder: {name: clip, model_name: ViT-B-32, pretrained: openai, batch_size: 32}
+
+  - tag: clip_b16_openai         # paper: CLIP-M2
+    paper_row: clip_m2            # key in configs/gtea/paper_reported.yaml
+    encoder: {name: clip, model_name: ViT-B-16, pretrained: openai, batch_size: 32}

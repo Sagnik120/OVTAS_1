@@ -39,8 +39,8 @@ except ImportError:
     pass
 
 try:
-    from ovtas.encoders.openclip_encoder import OpenClipEncoder  # noqa: F401
+    from ovtas.encoders.openclip_encoder import OpenCLIPEncoder  # noqa: F401
 
-    __all__.append("OpenClipEncoder")
+    __all__.append("OpenCLIPEncoder")
 except ImportError:
     pass

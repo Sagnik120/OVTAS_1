@@ -35,56 +35,59 @@ runs a frozen model or a closed-form optimization.
 
 ---
 
-## Why this file structure?
-
-This is a proper installable Python **package** (`src/ovtas/`), not a pile
-of scripts, and it's organized so that adding something new never means
-editing existing, already-tested code:
+## Repository layout
 
 ```
-OVTAS/
-├── src/ovtas/                  # the installable "ovtas" package
-│   ├── registry.py             # generic name -> class plug-in registry
-│   ├── config.py                # dataclass-based YAML config schema
-│   ├── pipeline.py               # OVTASPipeline: wires stages together
-│   ├── version.py
-│   │
-│   ├── encoders/                 # Stage 0: frozen VLM backbones
-│   │   ├── base.py               #   BaseVLMEncoder interface
-│   │   ├── registry.py           #   ENCODERS registry
-│   │   ├── mock_encoder.py       #   dependency-free encoder (tests/CI/demo)
-│   │   ├── clip_encoder.py       #   OpenAI CLIP via open_clip (optional dep)
-│   │   └── siglip_encoder.py     #   SigLIP via transformers (optional dep)
-│   │
-│   ├── stage1_faes/              # Stage 1: similarity matrix
-│   │   ├── prompts.py            #   label -> natural-language phrase
-│   │   └── similarity.py         #   S = X A^T, softmax
-│   │
-│   ├── stage2_smts/              # Stage 2: OT-based decoding
-│   │   ├── sinkhorn.py           #   log-stabilized Sinkhorn-Knopp solver
-│   │   └── asot_decoder.py       #   cost + temporal prior + decode
-│   │
-│   ├── metrics/                  # Accuracy, Edit score, F1@{10,25,50}
-│   ├── baselines/                # RU, ES-Mean, ES-Vote, ES-NRP
-│   ├── data/                     # dataset + video-frame loading
-│   └── utils/                    # seeding, logging
+OVTAS_1/
+├── src/ovtas/                     # the installable "ovtas" package
+│   ├── registry.py  config.py  version.py
+│   ├── pipeline.py                # OVTAS baseline + OVTAS+   (FAES[+] -> ASOT)
+│   ├── pipeline_pp.py             # OVTAS++                  (CGE -> FAES++ -> TC-SMTS)
+│   ├── runner.py                  # picks the architecture from config.architecture
+│   ├── ovtas_v4_2/                # OVTAS v4.2: state_change.py, any-video pipeline (seconds-based)
+│   ├── ovtas_v4_1/                # OVTAS v4.1: prototypes.py, semi_markov.py (optional decoder)
+│   ├── ovtas_v4/                  # OVTAS v4 (self-contained folder)
+│   │   ├── background.py              #   table-overview prompts + visual-change cue
+│   │   ├── duration_decoder.py        #   background-grammar, min-duration Viterbi
+│   │   ├── pipeline.py  config.py
+│   ├── encoders/                  # frozen VLMs: mock, clip, openclip, siglip
+│   ├── stage1_faes/               # similarity + prompts
+│   │   ├── similarity.py prompts.py   #   baseline FAES
+│   │   ├── faes_plus.py               #   OVTAS+  attention refinement
+│   │   ├── faes_pp.py                 #   OVTAS++ calibrated attention fusion
+│   │   └── grounding.py               #   OVTAS++ compound-grounded encoding (CGE)
+│   ├── stage2_smts/               # decoders
+│   │   ├── sinkhorn.py                #   balanced + unbalanced log-Sinkhorn
+│   │   ├── asot_decoder.py            #   baseline / OVTAS+ ASOT decoder
+│   │   └── tc_smts.py                 #   OVTAS++ Viterbi decoder
+│   ├── metrics/  baselines/  data/  utils/
 │
-├── scripts/                      # thin CLIs built on top of the package
-│   ├── extract_embeddings.py     # encoder -> cached .npz embeddings
-│   ├── run_pipeline.py           # FAES + SMTS -> predictions
-│   ├── evaluate.py               # predictions -> metrics table / CSV
-│   └── download_gtea.py          # dataset acquisition guide + validator
+├── configs/
+│   ├── smoke/                     # mock encoder + synthetic data (no downloads)
+│   └── gtea/                      # verb11_* = 11-verb protocol, full74_* = 74 compound labels
 │
-├── configs/                       # YAML configs (no code changes needed
-│   ├── default.yaml               #   to change encoder/dataset/hyperparams)
-│   ├── gtea.yaml
-│   └── gtea_clip_lightweight.yaml
+├── scripts/                       # thin CLIs on top of the package
+│   ├── data/                      # download_gtea.py
+│   ├── pipeline/                  # extract_embeddings -> run_pipeline -> evaluate
+│   ├── analysis/                  # benchmark_architectures, compare_results, ...
+│   └── figures/                   # visualize_results, generate_thesis_figures
 │
-├── tests/                         # pytest suite, one file per module,
-│                                   # 96 tests, all offline / dependency-free
-├── pyproject.toml
-├── requirements.txt
-└── .github/workflows/tests.yml    # CI: installs + runs the test suite
+├── tests/                         # pytest, offline (unit/ + integration/)
+├── results/                       # see results/README.md
+│   ├── gtea/
+│   │   ├── 01_ovtas/              #   architecture/  metrics/  predictions/  visualizations/
+│   │   ├── 02_ovtas_plus/         #   same layout
+│   │   ├── 03_ovtas_plus_plus/    #   same layout
+│   │   ├── 04_ovtas_v4/           #   same layout + analysis.md
+│   │   ├── 05_ovtas_v4_1/         #   same layout + analysis.md
+│   │   ├── 06_ovtas_v4_2/         #   same layout + analysis.md
+│   │   └── 07_comparison/         #   tables/  visualizations/ (dashboard, ribbons, curves)
+│   └── synthetic/                 #   01_ovtas/  02_ovtas_plus/  03_comparison/
+├── thesis/                        # report (.typ/.tex), slides (.tex), figures/, build/ (PDFs), notes/
+├── docs/                          # papers/, meetings/, GITHUB_GUIDE.md
+│
+├── data/                          # (gitignored) GTEA videos + groundTruth
+└── outputs/                       # (gitignored) cached embeddings, scratch predictions
 ```
 
 **Adding something new never touches existing files.** Examples:
@@ -100,6 +103,45 @@ OVTAS/
 
 This is the "registry" pattern (see `src/ovtas/registry.py` -- ~80 lines,
 fully unit tested), used consistently across encoders/baselines/datasets.
+
+### Choosing the architecture
+
+Every config has an `architecture` key, and `run_pipeline.py` reads it:
+
+| Config | Architecture |
+|---|---|
+| `configs/gtea/verb11_baseline.yaml` | `ovtas` (FAES -> ASOT) |
+| `configs/gtea/verb11_ovtas_plus.yaml` | `ovtas` with `faes_plus.enabled: true` |
+| `configs/gtea/verb11_ovtas_plus_plus.yaml` | `ovtas_plus_plus` (CGE -> FAES++ -> TC-SMTS) |
+| `configs/gtea/verb11_ovtas_v4.yaml` | `ovtas_v4` (CGE + background scoring -> FAES++ -> BG-HSMM) |
+| `configs/gtea/verb11_ovtas_v4_1.yaml` | `ovtas_v4_1` (v4 + per-video prototype refinement) |
+| `configs/gtea/verb11_ovtas_v4_2.yaml` | `ovtas_v4_2` (v4.1 + object-state-change cue; any label list, seconds-based) |
+
+GTEA, standard protocol (MS-TCN evaluator, background excluded from Edit/F1), Avg:
+baseline 7.41, OVTAS+ 11.23, OVTAS++ 33.83, OVTAS v4 36.00 (34.97 held-out),
+OVTAS v4.1 37.62 (37.01 held-out), OVTAS v4.2 47.64 (**46.15 strictly nested held-out**);
+a vision-free floor scores 19.78. The paper's numbers are not directly comparable
+(per-video action sets, different ground truth). Details:
+`results/gtea/06_ovtas_v4_2/analysis.md`.
+
+### Segment any video
+
+```bash
+python scripts/pipeline/segment_video.py --video my.mp4 \\
+    --labels "background, take cup, pour water, stir spoon, put cup" \\
+    --background-label background --group-by-verb
+```
+
+Use "verb object" labels (bare verbs lose ~20 Avg on GTEA). Frame rate is read
+from the file and all durations are in seconds (`configs/generic/ovtas_v4_2.yaml`).
+
+```bash
+python scripts/pipeline/run_pipeline.py --config configs/gtea/verb11_ovtas_plus_plus.yaml \
+    --embeddings-dir outputs/gtea/embeddings_verb11 --out-dir outputs/gtea/predictions/ovtas_plus_plus
+
+# all four systems, averaged over 3 seeds, one config each:
+python scripts/analysis/benchmark_architectures.py --embeddings outputs/gtea/embeddings_verb11
+```
 
 ---
 
@@ -158,7 +200,7 @@ core without ever downloading a model checkpoint.
 pytest -q
 ```
 
-You should see `96 passed`. This runs entirely offline using the
+You should see `130 passed`. This runs entirely offline using the
 dependency-free `MockEncoder` and an in-memory `SyntheticTASDataset` --
 no downloads, no GPU needed.
 
@@ -167,23 +209,23 @@ no downloads, no GPU needed.
 This proves every script works end-to-end before you touch a real dataset:
 
 ```bash
-python scripts/run_pipeline.py --config configs/default.yaml \
+python scripts/pipeline/run_pipeline.py --config configs/smoke/baseline.yaml \
     --out-dir outputs/smoke_predictions
 
-python scripts/evaluate.py --predictions-dir outputs/smoke_predictions \
+python scripts/pipeline/evaluate.py --predictions-dir outputs/smoke_predictions \
     --csv outputs/smoke_results.csv
 ```
 
-Scores will be near-random -- `configs/default.yaml` uses `MockEncoder`,
+Scores will be near-random -- `configs/smoke/baseline.yaml` uses `MockEncoder`,
 which produces semantically meaningless (hash-based) embeddings by design.
 That's expected; this step only checks plumbing.
 
 ### Step 3 -- get GTEA and install the VLM extras
 
 ```bash
-python scripts/download_gtea.py                 # prints acquisition steps
+python scripts/data/download_gtea.py                 # prints acquisition steps
 # ... follow the printed steps to populate e.g. data/gtea/ ...
-python scripts/download_gtea.py --check-root data/gtea   # validates the layout
+python scripts/data/download_gtea.py --check-root data/gtea   # validates the layout
 
 pip install -e ".[vlm]" ".[video]"
 ```
@@ -192,17 +234,17 @@ pip install -e ".[vlm]" ".[video]"
 
 ```bash
 # Pick ONE, based on your hardware:
-python scripts/extract_embeddings.py --config configs/gtea.yaml \
+python scripts/pipeline/extract_embeddings.py --config configs/gtea/full74_siglip_base.yaml \
     --out-dir outputs/embeddings                      # SigLIP (paper's best)
 # OR, on a lighter machine:
-python scripts/extract_embeddings.py --config configs/gtea_clip_lightweight.yaml \
+python scripts/pipeline/extract_embeddings.py --config configs/gtea/full74_clip_lightweight.yaml \
     --out-dir outputs/embeddings                      # CLIP ViT-B/32
 
-python scripts/run_pipeline.py --config configs/gtea.yaml \
+python scripts/pipeline/run_pipeline.py --config configs/gtea/full74_siglip_base.yaml \
     --embeddings-dir outputs/embeddings \
     --out-dir outputs/predictions
 
-python scripts/evaluate.py --predictions-dir outputs/predictions \
+python scripts/pipeline/evaluate.py --predictions-dir outputs/predictions \
     --csv outputs/results.csv
 ```
 
@@ -212,7 +254,7 @@ seconds, without re-running the VLM.
 
 ### Step 5 -- (optional) sweep ASOT hyperparameters
 
-Copy `configs/gtea.yaml`, change `asot.epsilon` / `asot.rho`, and re-run
+Copy `configs/gtea/full74_siglip_base.yaml`, change `asot.epsilon` / `asot.rho`, and re-run
 `run_pipeline.py --embeddings-dir outputs/embeddings ...` with a new
 `--out-dir` per setting, then compare their `evaluate.py --csv` outputs.
 
@@ -250,7 +292,7 @@ to work through papers:
 
 ## Pushing this to GitHub (`Sagnik120`)
 
-See **`GITHUB_GUIDE.md`** for full step-by-step `git` commands, including
+See **`docs/GITHUB_GUIDE.md`** for full step-by-step `git` commands, including
 initializing the repo, writing a clean multi-commit history (20+ commits,
 one logical step at a time, matching how this was built), and pushing to
 `https://github.com/Sagnik120/OVTAS`.

@@ -1,0 +1,48 @@
+# OVTAS v4.7 -- ONE universal configuration for every dataset.
+#
+# v4.7 = v4.6 + coherence-weighted transductive prototypes (src/ovtas/ovtas_v4_7):
+# dataset-level visual prototypes from the text-confident frames of all OTHER
+# unlabelled videos, each weighted by its measured coherence. No new tuned value.
+#
+# v4.6 = v4.5 + a minimum action length of at least share_min x T/K (T frames,
+# K labels the model may use): no fragment far shorter than an average share.
+#
+# v4.5 = v4.4 (denoised time scale tau), but "no action" is treated like any
+# other label: switching to or from it costs the same as an action-to-action switch.
+#
+# v4.4: the per-video time scale tau is measured after one
+# noise-removal step (embeddings averaged over tau, then tau re-measured), so
+# tau follows the pace of actions rather than frame-level noise.
+#
+# Values selected by strictly nested leave-one-subject-out cross-validation on
+# GTEA only (scripts/analysis/cross_validate_ovtas_v4_3.py --tau-denoise-steps 1 --tie-background --share-min;
+# held-out Avg 48.65), then FROZEN before any other dataset was evaluated with
+# v4.7 (decoder settings as v4.6). See results/v4_7_FROZEN_RECORD.md. Do not edit.
+
+encoder:
+  name: siglip
+  model_name: google/siglip-large-patch16-384
+  batch_size: 16
+
+ovtas_v4_3:
+  state_change:
+    enabled: true
+    weight: 0.35            # CV: 4/4
+    use_label_object: false
+  timing:                   # all in units of the denoised tau
+    smoothing_window: 0.5   # CV: 3/4
+    state_window: 1.5       # CV: 4/4
+    min_action: 0.57        # CV: 4/4
+    min_background: 0.28
+    prototype_min: 1.7
+    switch_background: 0.12 # = switch_action (tied, not tuned)
+    switch_action: 0.12     # CV: 4/4
+    tau_level: 0.5
+    tau_denoise_steps: 1
+    share_min: 0.2          # CV: 3/4 (0, 0.1, 0.2, 0.3 offered)
+  tau_self: 0.05
+  fusion_weight: 0.5
+  prototype_weight: 0.2
+
+transductive:
+  confident_share: 0.2    # fixed in advance (= share_min), not searched
